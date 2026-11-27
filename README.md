@@ -1,20 +1,18 @@
-# Lucas & Isabella • Convite Interativo de Casamento
-### Modelo Demo Oficial • Oppikofer Studio Web
+# Lucas & Isabella — Convite Digital Interativo de Casamento
 
-Convite de casamento digital contemporâneo de alto impacto, desenvolvido com engenharia frontend moderna e estética *Fine Art Stationery*.
+Experiência digital imersiva para casamentos com abertura em envelope fotorrealista, trilha sonora sincronizada, contagem regressiva em tempo real, lista de presentes com Pix e confirmação de presença (RSVP).
+
+🔗 **Acesse ao vivo:** [demo-convite-casamento.vercel.app](https://demo-convite-casamento.vercel.app)
+
+## ✨ Funcionalidades Principais
+- **Abertura em Envelope + Lacre de Cera:** Bloqueio de rolagem inicial até o convidado tocar para abrir o convite.
+- **Trilha Sonora Integrada:** Reprodução automática ao abrir o envelope com botão de controle de áudio.
+- **Utilidades para Convidados:** Contagem regressiva, rota em 1 clique (Google Maps/Waze), chave Pix copiável para presentes e confirmação de presença no WhatsApp.
+
+## 🛠️ Tecnologias Utilizadas
+- HTML5, CSS3 & Tailwind CSS
+- JavaScript (ES6+) & Web Audio
+- Design Responsivo Mobile-First
 
 ---
-
-### ✨ Destaques e Funcionalidades:
-- **Cerimônia de Abertura Imersiva**: Envelope realista em papel de algodão feito à mão (*deckled edges*), emoldurado por galhos de eucalipto e folhas de oliveira reais, com **Lacre de Cera 3D** artesanal e monograma em relevo físico (`L & I`).
-- **Trilha Sonora Sincronizada**: Áudio contemporâneo de violão acústico fingerstyle (*"Morning"*) acionado no milissegundo em que o convidado rompe o lacre de cera, com controle flutuante permanente.
-- **Trava de Rolagem Anti-Vazamento**: Proteção tátil completa (*touch-action: none*) que impede qualquer movimento acidental da página antes da abertura do convite.
-- **Contagem Regressiva em Tempo Real**: Cronômetro para a data da celebração (20 de Setembro de 2027).
-- **Lista de Presentes Interativa (Pix)**: 9 cotas divididas em 3 categorias temáticas (*Lua de Mel*, *Casa Nova*, *Mimos Divertidos*), modal com cópia de chave Pix em 1 clique e aviso opcional no WhatsApp.
-- **Logística Integrada**: Rotas em 1 clique para Waze e Google Maps, além de integração com Google Agenda.
-- **RSVP Automatizado**: Confirmação de presença conectada diretamente ao Google Sheets via Google Apps Script (sem custo de infraestrutura).
-- **Livro de Visitas Digital**: Mural de recados em tempo real com rolagem interativa.
-
----
-
-Desenvolvido por **[Oppikofer • Studio Web](https://oppikoferstudioweb.vercel.app)**
+Desenvolvido por **Wallace Oppikofer** • [Portfólio](https://oppikoferstudioweb.vercel.app)
