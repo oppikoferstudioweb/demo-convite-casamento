@@ -176,7 +176,7 @@
     </div>
 
     <!-- BOTÃO FLUTUANTE DE MÚSICA COM ÍCONE DE PLAY / STOP QUADRADO -->
-    <div class="fixed top-3 right-3 sm:top-5 sm:right-5 z-50">
+    <div data-opp-shift class="fixed top-3 right-3 sm:top-5 sm:right-5 z-50">
         <button onclick="toggleMusica()" id="btnMusica" class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 backdrop-blur-md border border-wedding-gold/60 shadow-xl text-wedding-goldDark flex items-center justify-center text-sm transition duration-300 hover:scale-105 active:scale-95" title="Música do Casal" aria-label="Tocar música">
             <!-- Ícone que alterna entre Nota Musical e Stop (Quadrado) -->
             <span id="iconeMusica">
@@ -703,7 +703,7 @@
             <p class="text-[11px] mt-1 text-stone-500">20 de Setembro de 2027 • Granja Viana, SP</p>
             <div class="mt-4 pt-3 border-t border-stone-200/60 max-w-xs mx-auto text-[10px] text-stone-400">
                 Convite Interativo por 
-                <a href="https://instagram.com/oppikofer_studioweb" target="_blank" class="font-bold text-stone-700 hover:text-wedding-goldDark transition">
+                <a href="https://oppikoferstudioweb.vercel.app" target="_blank" rel="noopener noreferrer" class="font-bold text-stone-700 hover:text-wedding-goldDark transition">
                     Oppikofer • Studio Web
                 </a>
             </div>
@@ -1166,5 +1166,6 @@
             secoes.forEach((sec) => observer.observe(sec));
         })();
     </script>
+    <script src="https://oppikoferstudioweb.vercel.app/Assets/demo-bar.js" data-modelo="Convite Casamento (Lucas &amp; Isabella)" data-mensagem="Olá, equipe da Oppikofer Studio Web! Estava vendo o modelo de Convite Digital de Casamento (Lucas &amp; Isabella) e quero um convite interativo parecido para o nosso evento." defer></script>
 </body>
 </html>
