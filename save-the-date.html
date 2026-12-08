@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Save the Date • Lucas &amp; Isabella (20.09.2027)</title>
+    <meta name="description" content="Reserve esta data: 20 de Setembro de 2027 — Casamento de Lucas & Isabella.">
+
+    <!-- Open Graph / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Reserve esta Data • Lucas &amp; Isabella">
+    <meta property="og:description" content="20 de Setembro de 2027. Salve esta data na sua agenda — em breve enviaremos o convite oficial.">
+    <meta property="og:image" content="https://demo-convite-casamento.vercel.app/envelope-luxo.jpg">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23425446' stroke='%23C5A880' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='22' fill='%23C5A880' text-anchor='middle' font-weight='bold'%3EL%26I%3C/text%3E%3C/svg%3E">
+
+    <!-- Tipografia Original do Casamento: Playfair Display + Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome & Canvas Confetti -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wedding: {
+                            base: '#FAF7F2',
+                            surface: '#F3EDE4',
+                            eucalyptus: '#425446',
+                            eucalyptusDark: '#28352C',
+                            gold: '#C5A880',
+                            goldDark: '#9E7E55',
+                            dark: '#1C1917'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Montserrat', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #FAF7F2;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bg-folhas-botanicas {
+            background-image: url('https://images.unsplash.com/photo-1546842931-886c185b4c8c?auto=format&fit=crop&w=1600&q=80');
+            background-position: center;
+            background-size: cover;
+        }
+
+        @keyframes floatSoft {
+            0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+            50% { transform: translateY(-4px) rotate(-0.4deg); }
+        }
+        .polaroid-float {
+            animation: floatSoft 7s ease-in-out infinite;
+        }
+
+        @keyframes revealSoft {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .std-anim {
+            opacity: 0;
+            animation: revealSoft 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .std-a1 { animation-delay: 0.08s; }
+        .std-a2 { animation-delay: 0.2s; }
+        .std-a3 { animation-delay: 0.32s; }
+        .std-a4 { animation-delay: 0.44s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .polaroid-float, .std-anim {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-stone-800 antialiased selection:bg-wedding-gold selection:text-white min-h-[100dvh] relative flex items-center justify-center sm:py-6">
+
+    <!-- Fundo Botânico Suave -->
+    <div class="fixed inset-0 z-0 pointer-events-none bg-folhas-botanicas opacity-[0.18]"></div>
+    <div class="fixed inset-0 z-0 pointer-events-none bg-gradient-to-b from-wedding-base/90 via-wedding-base/70 to-wedding-base/95"></div>
+
+    <!-- CARTÃO EDITORIAL CLARO MOBILE-FIRST -->
+    <main class="relative z-10 w-full sm:max-w-[430px] min-h-[100dvh] sm:min-h-[820px] sm:rounded-[34px] overflow-hidden bg-wedding-base/95 backdrop-blur-sm sm:shadow-[0_28px_70px_-18px_rgba(40,53,44,0.28)] sm:border sm:border-wedding-gold/35 flex flex-col justify-between px-6 py-7">
+
+        <!-- 1. TOPO: TÍTULO EDITORIAL INVERTIDO (Nomes + Save the Date no topo) -->
+        <header class="std-anim std-a1 flex items-start justify-between gap-3">
+            <div>
+                <span class="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.32em] font-bold text-wedding-goldDark">
+                    <i class="fa-solid fa-leaf text-[9px] text-wedding-eucalyptus"></i>
+                    Save the Date
+                </span>
+                <h1 class="font-serif text-4xl text-wedding-eucalyptusDark leading-tight mt-1">
+                    Lucas <span class="italic font-light text-wedding-gold">&amp;</span> Isabella
+                </h1>
+            </div>
+
+            <button type="button" onclick="toggleMusicaCasamentoSTD()" id="btn-std-musica"
+                    class="relative w-10 h-10 rounded-full bg-white border border-wedding-gold/45 text-wedding-eucalyptusDark shadow-sm flex items-center justify-center text-xs shrink-0 transition hover:scale-105 active:scale-95 cursor-pointer"
+                    aria-label="Ouvir trilha instrumental">
+                <span id="ico-std-musica"><i class="fa-solid fa-music"></i></span>
+                <span id="onda-std-musica" class="hidden absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-wedding-gold opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-wedding-eucalyptus"></span>
+                </span>
+            </button>
+            <audio id="audio-std-cas" loop preload="none">
+                <source src="musica.mp3" type="audio/mpeg">
+            </audio>
+        </header>
+
+        <!-- 2. CENTRO: POLAROID BOTÂNICA COM SELO POSTAL + MONOGRAMA -->
+        <section class="std-anim std-a2 my-5 relative flex flex-col items-center">
+            <div class="polaroid-float relative w-full max-w-[300px] bg-white p-3 pb-5 rounded-2xl shadow-[0_18px_40px_-14px_rgba(40,53,44,0.28)] border border-stone-200/80">
+                <div class="aspect-[4/3] rounded-xl overflow-hidden bg-stone-100 relative">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+                         alt="Lucas e Isabella" class="w-full h-full object-cover object-center">
+                </div>
+                <div class="pt-3 px-1 flex items-center justify-between">
+                    <span class="font-serif italic text-sm text-wedding-eucalyptusDark">Nosso "Sim" vem aí</span>
+                    <span class="text-[10px] uppercase tracking-[0.18em] font-semibold text-wedding-goldDark">
+                        Faltam <strong id="cas-std-dias">--</strong>d
+                    </span>
+                </div>
+
+                <!-- Selo Circular L&I no canto superior direito da Polaroid -->
+                <div class="absolute -top-3.5 -right-3.5 w-12 h-12 rounded-full bg-wedding-eucalyptus text-wedding-gold border-2 border-white shadow-lg flex items-center justify-center font-serif font-bold text-xs tracking-wider rotate-6">
+                    L&amp;I
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BLOCO VISUAL DE DATA: MINI-FOLHA DE CALENDÁRIO (Setembro 2027) -->
+        <section class="std-anim std-a3 bg-white/90 border border-wedding-gold/30 rounded-3xl p-4 shadow-sm">
+            <div class="flex items-center justify-between border-b border-stone-200/70 pb-2.5 mb-2.5">
+                <span class="font-serif text-base font-semibold text-wedding-eucalyptusDark">Setembro · 2027</span>
+                <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-wedding-goldDark">São Paulo · SP</span>
+            </div>
+
+            <!-- Linha da Semana destacando dia 20 -->
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-stone-400 uppercase mb-1.5">
+                <span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-xs items-center">
+                <span class="py-1.5 text-stone-400">13</span>
+                <span class="py-1.5 text-stone-400">14</span>
+                <span class="py-1.5 text-stone-400">15</span>
+                <span class="py-1.5 text-stone-400">16</span>
+                <span class="py-1.5 text-stone-400">17</span>
+                <span class="py-1.5 text-stone-500">18</span>
+                <span class="py-1.5 text-stone-500">19</span>
+
+                <!-- Dia 20 em destaque com anel botânico/ouro -->
+                <span class="py-1.5 rounded-full bg-wedding-eucalyptus text-white font-bold shadow-md ring-2 ring-wedding-gold/60">20</span>
+                <span class="py-1.5 text-stone-400">21</span>
+                <span class="py-1.5 text-stone-400">22</span>
+                <span class="py-1.5 text-stone-400">23</span>
+                <span class="py-1.5 text-stone-400">24</span>
+                <span class="py-1.5 text-stone-400">25</span>
+                <span class="py-1.5 text-stone-400">26</span>
+            </div>
+        </section>
+
+        <!-- 4. BASE: SAUDAÇÃO NOMINATIVA + AÇÃO SALVAR NA AGENDA -->
+        <footer class="std-anim std-a4 pt-4 space-y-3 text-center">
+            <p id="cas-std-saudacao" class="text-xs text-stone-600 leading-relaxed max-w-[300px] mx-auto">
+                Reserve essa segunda-feira especial na sua agenda para celebrar o nosso amor.
+            </p>
+
+            <button type="button" onclick="toggleAgendaCasamento()" id="btn-cas-agenda"
+                    class="w-full py-3.5 px-6 rounded-full bg-wedding-eucalyptus hover:bg-wedding-eucalyptusDark text-white font-semibold text-xs uppercase tracking-[0.16em] shadow-lg shadow-wedding-eucalyptus/25 flex items-center justify-center gap-2 transition active:scale-[0.98] cursor-pointer">
+                <i class="fa-regular fa-calendar-check text-sm text-wedding-gold"></i>
+                <span>Salvar Data na Agenda</span>
+                <i id="cas-agenda-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300"></i>
+            </button>
+
+            <div id="cas-agenda-opcoes" class="hidden grid grid-cols-2 gap-2.5">
+                <a id="cas-google-link" href="#" target="_blank" rel="noopener noreferrer"
+                   onclick="onCasDataSalva('Abrindo Google Agenda...')"
+                   class="py-2.5 px-3 rounded-2xl bg-white hover:bg-wedding-surface border border-wedding-gold/40 text-wedding-eucalyptusDark text-xs font-semibold inline-flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
+                    <i class="fa-brands fa-google text-wedding-goldDark"></i>
+                    <span>Google Agenda</span>
+                </a>
+                <button type="button" onclick="baixarICSCasamento()"
+                        class="py-2.5 px-3 rounded-2xl bg-white hover:bg-wedding-surface border border-wedding-gold/40 text-wedding-eucalyptusDark text-xs font-semibold inline-flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer">
+                    <i class="fa-brands fa-apple text-sm text-wedding-eucalyptusDark"></i>
+                    <span>Calendário iPhone</span>
+                </button>
+            </div>
+
+            <p class="text-[11px] text-stone-400">
+                Em breve enviaremos o convite oficial com local e detalhes.
+            </p>
+        </footer>
+    </main>
+
+    <!-- TOAST -->
+    <div id="cas-toast" class="fixed bottom-12 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-wedding-eucalyptusDark text-white border border-wedding-gold/50 text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2 whitespace-nowrap">
+        <i class="fa-solid fa-check text-wedding-gold mr-1.5"></i> <span id="cas-toast-txt">Data salva!</span>
+    </div>
+
+    <script>
+        const DATA_CASAMENTO_ISO = '2027-09-20T17:00:00-03:00';
+
+        // 1. Saudação Nominativa (?convidado=)
+        (function initConvidadoCas() {
+            const params = new URLSearchParams(window.location.search);
+            const nome = (params.get('convidado') || '').trim();
+            if (!nome) return;
+            const safe = nome.replace(/[<>]/g, '');
+            const el = document.getElementById('cas-std-saudacao');
+            if (el) {
+                el.innerHTML = `<strong class="text-wedding-eucalyptusDark font-semibold">${safe}</strong>, reservem este dia especial para celebrarem conosco!`;
+            }
+        })();
+
+        // 2. Contagem em Dias
+        (function atualizarDiasCas() {
+            const diff = Math.max(0, new Date(DATA_CASAMENTO_ISO).getTime() - Date.now());
+            const dias = Math.ceil(diff / (1000 * 60 * 60 * 24));
+            const el = document.getElementById('cas-std-dias');
+            if (el) el.textContent = String(dias);
+        })();
+
+        // 3. Google Calendar + iPhone
+        (function initGoogleCalCas() {
+            const link = document.getElementById('cas-google-link');
+            if (!link) return;
+            const title = encodeURIComponent('Save the Date · Casamento Lucas & Isabella');
+            const details = encodeURIComponent('Reserve esta data para o casamento de Lucas & Isabella. Em breve enviaremos o convite oficial.');
+            const location = encodeURIComponent('São Paulo, SP');
+            link.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270920/20270921&details=${details}&location=${location}`;
+        })();
+
+        function toggleAgendaCasamento() {
+            const box = document.getElementById('cas-agenda-opcoes');
+            const chev = document.getElementById('cas-agenda-chevron');
+            if (!box) return;
+            const abrindo = box.classList.contains('hidden');
+            box.classList.toggle('hidden');
+            if (chev) chev.style.transform = abrindo ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        let casToastTimer = null;
+        function mostrarToastCas(msg) {
+            const box = document.getElementById('cas-toast');
+            const txt = document.getElementById('cas-toast-txt');
+            if (!box || !txt) return;
+            txt.textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+            box.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(casToastTimer);
+            casToastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        function onCasDataSalva(msg) {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 34,
+                    spread: 58,
+                    origin: { y: 0.78 },
+                    colors: ['#C5A880', '#425446', '#FAF7F2'],
+                    scalar: 0.7
+                });
+            }
+            mostrarToastCas(msg);
+        }
+
+        function baixarICSCasamento() {
+            const ics = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Oppikofer Studio Web//Save the Date Lucas e Isabella//PT-BR',
+                'BEGIN:VEVENT',
+                'UID:std-lucas-isabella@oppikoferstudioweb',
+                'DTSTAMP:20261208T164500Z',
+                'DTSTART;VALUE=DATE:20270920',
+                'DTEND;VALUE=DATE:20270921',
+                'SUMMARY:Save the Date · Casamento Lucas & Isabella',
+                'DESCRIPTION:Reserve esta data para o casamento de Lucas & Isabella. Em breve enviaremos o convite oficial.',
+                'LOCATION:São Paulo, SP',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'save-the-date-lucas-e-isabella.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            onCasDataSalva('Data salva no seu calendário!');
+        }
+
+        // 4. Música
+        let tocandoCas = false;
+        function toggleMusicaCasamentoSTD() {
+            const audio = document.getElementById('audio-std-cas');
+            const ico = document.getElementById('ico-std-musica');
+            const onda = document.getElementById('onda-std-musica');
+            if (!audio) return;
+            if (tocandoCas) {
+                audio.pause();
+                tocandoCas = false;
+            } else {
+                audio.volume = 0.35;
+                audio.play().catch(() => {});
+                tocandoCas = true;
+            }
+            if (ico) ico.innerHTML = tocandoCas ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-music"></i>';
+            if (onda) onda.classList.toggle('hidden', !tocandoCas);
+        }
+    </script>
+</body>
+</html>
