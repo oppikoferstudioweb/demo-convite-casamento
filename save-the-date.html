@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Save the Date • Lucas &amp; Isabella (20.09.2027)</title>
-    <meta name="description" content="Reserve esta data: 20 de Setembro de 2027 — Casamento de Lucas & Isabella.">
+    <title>Save the Date • Lucas &amp; Isabella (18.09.2027)</title>
+    <meta name="description" content="Reserve esta data: 18 de Setembro de 2027 — Casamento de Lucas & Isabella.">
 
     <!-- Open Graph / WhatsApp -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://demo-convite-casamento.vercel.app/save-the-date.html">
     <meta property="og:title" content="Reserve esta Data • Lucas &amp; Isabella">
-    <meta property="og:description" content="20 de Setembro de 2027. Salve esta data na sua agenda — em breve enviaremos o convite oficial.">
+    <meta property="og:description" content="18 de Setembro de 2027. Salve esta data na sua agenda — em breve enviaremos o convite oficial.">
     <meta property="og:image" content="https://demo-convite-casamento.vercel.app/og-cover.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -121,12 +121,12 @@
                     class="relative w-10 h-10 rounded-full bg-white border border-wedding-gold/45 text-wedding-eucalyptusDark shadow-sm flex items-center justify-center text-xs shrink-0 transition hover:scale-105 active:scale-95 cursor-pointer"
                     aria-label="Ouvir trilha instrumental">
                 <span id="ico-std-musica"><i class="fa-solid fa-music"></i></span>
-                <span id="onda-std-musica" class="hidden absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+                <span id="onda-std-musica" class="hidden absolute -top-0.5 -right-0.5 h-2.5 w-2.5">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-wedding-gold opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-wedding-eucalyptus"></span>
                 </span>
             </button>
-            <audio id="audio-std-cas" loop preload="none">
+            <audio id="audio-std-cas" loop preload="metadata">
                 <source src="musica.mp3" type="audio/mpeg">
             </audio>
         </header>
@@ -159,7 +159,7 @@
                 <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-wedding-goldDark">São Paulo · SP</span>
             </div>
 
-            <!-- Linha da Semana destacando dia 20 -->
+            <!-- Linha da Semana destacando dia 18 -->
             <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-stone-400 uppercase mb-1.5">
                 <span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span>
             </div>
@@ -169,11 +169,11 @@
                 <span class="py-1.5 text-stone-400">15</span>
                 <span class="py-1.5 text-stone-400">16</span>
                 <span class="py-1.5 text-stone-400">17</span>
-                <span class="py-1.5 text-stone-500">18</span>
+                <!-- Dia 18 em destaque com anel botânico/ouro -->
+                <span class="py-1.5 rounded-full bg-wedding-eucalyptus text-white font-bold shadow-md ring-2 ring-wedding-gold/60">18</span>
                 <span class="py-1.5 text-stone-500">19</span>
 
-                <!-- Dia 20 em destaque com anel botânico/ouro -->
-                <span class="py-1.5 rounded-full bg-wedding-eucalyptus text-white font-bold shadow-md ring-2 ring-wedding-gold/60">20</span>
+                <span class="py-1.5 text-stone-400">20</span>
                 <span class="py-1.5 text-stone-400">21</span>
                 <span class="py-1.5 text-stone-400">22</span>
                 <span class="py-1.5 text-stone-400">23</span>
@@ -186,7 +186,7 @@
         <!-- 4. BASE: SAUDAÇÃO NOMINATIVA + AÇÃO SALVAR NA AGENDA -->
         <footer class="std-anim std-a4 pt-4 space-y-3 text-center">
             <p id="cas-std-saudacao" class="text-xs text-stone-600 leading-relaxed max-w-[300px] mx-auto">
-                Reserve essa segunda-feira especial na sua agenda para celebrar o nosso amor.
+                Reserve esse sábado especial na sua agenda para celebrar o nosso amor.
             </p>
 
             <button type="button" onclick="toggleAgendaCasamento()" id="btn-cas-agenda"
@@ -196,7 +196,7 @@
                 <i id="cas-agenda-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300"></i>
             </button>
 
-            <div id="cas-agenda-opcoes" class="hidden grid grid-cols-2 gap-2.5">
+            <div id="cas-agenda-opcoes" class="hidden grid-cols-2 gap-2.5">
                 <a id="cas-google-link" href="#" target="_blank" rel="noopener noreferrer"
                    onclick="onCasDataSalva('Abrindo Google Agenda...')"
                    class="py-2.5 px-3 rounded-2xl bg-white hover:bg-wedding-surface border border-wedding-gold/40 text-wedding-eucalyptusDark text-xs font-semibold inline-flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
@@ -222,17 +222,24 @@
     </div>
 
     <script>
-        const DATA_CASAMENTO_ISO = '2027-09-20T17:00:00-03:00';
+        const DATA_CASAMENTO_ISO = '2027-09-18T17:00:00-03:00';
 
-        // 1. Saudação Nominativa (?convidado=)
+        // 1. Saudação Nominativa (?convidado= ou ?nome=)
         (function initConvidadoCas() {
             const params = new URLSearchParams(window.location.search);
-            const nome = (params.get('convidado') || '').trim();
+            const nome = (params.get('convidado') || params.get('nome') || '').trim();
             if (!nome) return;
             const safe = nome.replace(/[<>]/g, '');
+            if (!safe) return;
             const el = document.getElementById('cas-std-saudacao');
             if (el) {
-                el.innerHTML = `<strong class="text-wedding-eucalyptusDark font-semibold">${safe}</strong>, reservem este dia especial para celebrarem conosco!`;
+                const strong = document.createElement('strong');
+                strong.className = 'text-wedding-eucalyptusDark font-semibold';
+                strong.textContent = safe;
+                el.replaceChildren(
+                    strong,
+                    document.createTextNode(', reservem este dia especial para celebrarem conosco!')
+                );
             }
         })();
 
@@ -251,7 +258,7 @@
             const title = encodeURIComponent('Save the Date · Casamento Lucas & Isabella');
             const details = encodeURIComponent('Reserve esta data para o casamento de Lucas & Isabella. Em breve enviaremos o convite oficial.');
             const location = encodeURIComponent('São Paulo, SP');
-            link.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270920/20270921&details=${details}&location=${location}`;
+            link.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20270918/20270919&details=${details}&location=${location}`;
         })();
 
         function toggleAgendaCasamento() {
@@ -259,7 +266,8 @@
             const chev = document.getElementById('cas-agenda-chevron');
             if (!box) return;
             const abrindo = box.classList.contains('hidden');
-            box.classList.toggle('hidden');
+            box.classList.toggle('hidden', !abrindo);
+            box.classList.toggle('grid', abrindo);
             if (chev) chev.style.transform = abrindo ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
@@ -299,8 +307,8 @@
                 'BEGIN:VEVENT',
                 'UID:std-lucas-isabella@oppikoferstudioweb',
                 'DTSTAMP:20261208T164500Z',
-                'DTSTART;VALUE=DATE:20270920',
-                'DTEND;VALUE=DATE:20270921',
+                'DTSTART;VALUE=DATE:20270918',
+                'DTEND;VALUE=DATE:20270919',
                 'SUMMARY:Save the Date · Casamento Lucas & Isabella',
                 'DESCRIPTION:Reserve esta data para o casamento de Lucas & Isabella. Em breve enviaremos o convite oficial.',
                 'LOCATION:São Paulo, SP',
@@ -316,27 +324,38 @@
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
             onCasDataSalva('Data salva no seu calendário!');
         }
 
         // 4. Música
         let tocandoCas = false;
-        function toggleMusicaCasamentoSTD() {
-            const audio = document.getElementById('audio-std-cas');
+        function syncMusicaCasSTD() {
             const ico = document.getElementById('ico-std-musica');
             const onda = document.getElementById('onda-std-musica');
+            if (ico) ico.innerHTML = tocandoCas ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-music"></i>';
+            if (onda) {
+                onda.classList.toggle('hidden', !tocandoCas);
+                onda.classList.toggle('flex', tocandoCas);
+            }
+        }
+        function toggleMusicaCasamentoSTD() {
+            const audio = document.getElementById('audio-std-cas');
             if (!audio) return;
             if (tocandoCas) {
                 audio.pause();
                 tocandoCas = false;
+                syncMusicaCasSTD();
             } else {
                 audio.volume = 0.35;
-                audio.play().catch(() => {});
-                tocandoCas = true;
+                audio.play().then(() => {
+                    tocandoCas = true;
+                    syncMusicaCasSTD();
+                }).catch(() => {
+                    tocandoCas = false;
+                    syncMusicaCasSTD();
+                });
             }
-            if (ico) ico.innerHTML = tocandoCas ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-music"></i>';
-            if (onda) onda.classList.toggle('hidden', !tocandoCas);
         }
     </script>
 </body>

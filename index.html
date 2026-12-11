@@ -56,7 +56,6 @@
         /* Folhagem Botânica Aquarelada Nítida e Fixa (Visível e sem cortes geométricos) */
         .bg-folhas-luxo {
             background-image: url('https://images.unsplash.com/photo-1546842931-886c185b4c8c?auto=format&fit=crop&w=1920&q=80');
-            background-attachment: fixed;
             background-position: center top;
             background-repeat: no-repeat;
             background-size: cover;
@@ -153,7 +152,7 @@
                     <span id="seal-ping" class="animate-ping absolute w-16 h-16 rounded-full bg-wedding-gold/50 pointer-events-none"></span>
 
                     <!-- CORPO DA CERA ORGÂNICA DERRETIDA (3D) -->
-                    <div id="lacre-wax-btn" class="lacre-wax relative w-16 h-16 sm:w-18 sm:h-18 rounded-[48%_52%_51%_49%_/_53%_47%_53%_47%] p-1.5 flex items-center justify-center cursor-pointer shadow-[0_12px_28px_rgba(0,0,0,0.55),inset_0_2px_4px_rgba(255,255,255,0.4),inset_0_-3px_5px_rgba(0,0,0,0.7)]">
+                    <div id="lacre-wax-btn" class="lacre-wax relative w-16 h-16 sm:w-[4.5rem] sm:h-[4.5rem] rounded-[48%_52%_51%_49%_/_53%_47%_53%_47%] p-1.5 flex items-center justify-center cursor-pointer shadow-[0_12px_28px_rgba(0,0,0,0.55),inset_0_2px_4px_rgba(255,255,255,0.4),inset_0_-3px_5px_rgba(0,0,0,0.7)]">
                         <!-- Anel rebaixado de sinete clássico com monograma -->
                         <div class="w-full h-full rounded-full border border-wedding-gold/60 flex flex-col items-center justify-center bg-radial from-transparent to-black/35 shadow-inner">
                             <span class="font-serif text-wedding-gold text-xs sm:text-sm font-bold tracking-widest drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] select-none">
@@ -167,7 +166,7 @@
 
             <!-- LEGENDA GUIA ABAIXO DO ENVELOPE -->
             <div id="envelope-prompt" class="mt-6 text-center transition-opacity duration-300">
-                <p class="font-serif italic text-stone-300 text-sm tracking-wide mb-2">
+                <p id="envelope-saudacao" class="font-serif italic text-stone-300 text-sm tracking-wide mb-2">
                     Você foi convidado para celebrar o nosso amor
                 </p>
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-semibold text-wedding-gold backdrop-blur-md">
@@ -187,13 +186,13 @@
                 <i class="fa-solid fa-music"></i>
             </span>
             <!-- Indicador sutil de áudio tocando -->
-            <span id="indicadorOnda" class="hidden absolute -top-1 -right-1 flex h-3.5 w-3.5">
+            <span id="indicadorOnda" class="hidden absolute -top-1 -right-1 h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-wedding-gold opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-wedding-goldDark"></span>
             </span>
         </button>
         <!-- Trilha sonora instrumental contemporânea (Violão Acústico Fingerstyle) -->
-        <audio id="audioCasal" loop preload="auto">
+        <audio id="audioCasal" loop preload="metadata">
             <source src="musica.mp3" type="audio/mpeg">
         </audio>
     </div>
@@ -239,9 +238,9 @@
 
                 <!-- Data do Casamento -->
                 <div class="flex items-center justify-center gap-3 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-stone-700 mb-10 border-t border-b border-stone-300/60 py-3.5 max-w-xs sm:max-w-sm mx-auto">
-                    <span>Segunda-feira</span>
+                    <span>Sábado</span>
                     <span class="w-1.5 h-1.5 rounded-full bg-wedding-gold"></span>
-                    <span>20.SET.2027</span>
+                    <span>18.SET.2027</span>
                     <span class="w-1.5 h-1.5 rounded-full bg-wedding-gold"></span>
                     <span>17:00h</span>
                 </div>
@@ -349,20 +348,25 @@
                     </div>
 
                     <div class="flex flex-col gap-2.5 w-full md:w-auto shrink-0">
-                        <a href="https://waze.com/ul?q=Espaço+Villa+Real+Garden+Granja+Viana&navigate=yes" target="_blank" 
+                        <a href="https://waze.com/ul?q=Alameda%20das%20Palmeiras%2C%201500%20-%20Granja%20Viana%2C%20SP&navigate=yes" target="_blank" rel="noopener noreferrer" 
                            class="px-6 py-3.5 bg-sky-500 hover:bg-sky-600 text-white font-bold rounded-2xl text-xs transition flex items-center justify-center gap-2 shadow-sm hover:scale-[1.02]">
                             <i class="fa-brands fa-waze text-base"></i> Abrir Rota no Waze
                         </a>
 
-                        <a href="https://www.google.com/maps/dir/?api=1&destination=Espaço+Villa+Real+Garden+Granja+Viana" target="_blank" 
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Alameda%20das%20Palmeiras%2C%201500%20-%20Granja%20Viana%2C%20SP" target="_blank" rel="noopener noreferrer" 
                            class="px-6 py-3.5 bg-stone-900 hover:bg-stone-800 text-white font-bold rounded-2xl text-xs transition flex items-center justify-center gap-2 shadow-sm hover:scale-[1.02]">
                             <i class="fa-solid fa-diamond-turn-right text-wedding-gold text-sm"></i> Abrir no Google Maps
                         </a>
 
-                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamento+Lucas+e+Isabella&dates=20270920T200000Z/20270921T030000Z&details=Casamento+Lucas+e+Isabella.+Contamos+com+sua+presença!&location=Espaço+Villa+Real+Garden,+Granja+Viana" target="_blank" 
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamento%20Lucas%20e%20Isabella&dates=20270918T200000Z/20270919T030000Z&details=Casamento%20Lucas%20e%20Isabella.%20Contamos%20com%20sua%20presen%C3%A7a!&location=Espa%C3%A7o%20Villa%20Real%20Garden%2C%20Alameda%20das%20Palmeiras%2C%201500%20-%20Granja%20Viana%2C%20SP" target="_blank" rel="noopener noreferrer" 
                            class="px-6 py-3.5 bg-white hover:bg-wedding-surface text-stone-800 font-bold rounded-2xl text-xs transition flex items-center justify-center gap-2 border border-stone-200/90 shadow-sm hover:scale-[1.02]">
                             <i class="fa-regular fa-calendar-plus text-wedding-eucalyptus text-sm"></i> Salvar no Google Agenda
                         </a>
+
+                        <button type="button" onclick="baixarICSCasamento()" 
+                           class="px-6 py-3.5 bg-white hover:bg-wedding-surface text-stone-800 font-bold rounded-2xl text-xs transition flex items-center justify-center gap-2 border border-stone-200/90 shadow-sm hover:scale-[1.02] cursor-pointer">
+                            <i class="fa-brands fa-apple text-wedding-eucalyptus text-sm"></i> Calendário iPhone
+                        </button>
                     </div>
                 </div>
 
@@ -454,7 +458,7 @@
             </div>
 
             <!-- ABA 2: CASA NOVA (3 COTAS - INICIALMENTE OCULTA) -->
-            <div id="painel-casanova" class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10 hidden">
+            <div id="painel-casanova" class="grid-cols-1 sm:grid-cols-3 gap-6 mb-10 hidden">
                 <div class="bg-white/85 backdrop-blur-md p-6 rounded-3xl border border-wedding-gold/20 shadow-md text-center flex flex-col justify-between">
                     <div>
                         <span class="text-3xl mb-3 block">🍳</span>
@@ -502,7 +506,7 @@
             </div>
 
             <!-- ABA 3: BRINCADEIRAS DOS NOIVOS (3 COTAS - INICIALMENTE OCULTA) -->
-            <div id="painel-brincadeiras" class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10 hidden">
+            <div id="painel-brincadeiras" class="grid-cols-1 sm:grid-cols-3 gap-6 mb-10 hidden">
                 <div class="bg-white/85 backdrop-blur-md p-6 rounded-3xl border border-wedding-gold/20 shadow-md text-center flex flex-col justify-between">
                     <div>
                         <span class="text-3xl mb-3 block">🍻</span>
@@ -558,7 +562,7 @@
                         <span id="btnTxtPix">Copiar Chave</span>
                     </button>
                 </div>
-                <span id="avisoPixCopiado" class="text-[11px] text-emerald-600 font-bold mt-2 block hidden">✓ Chave Pix copiada com sucesso!</span>
+                <span id="avisoPixCopiado" class="text-[11px] text-emerald-600 font-bold mt-2 hidden">✓ Chave Pix copiada com sucesso!</span>
             </div>
 
             <!-- LISTAS EM LOJAS FÍSICAS PARCEIRAS -->
@@ -605,7 +609,7 @@
                             </select>
                         </div>
 
-                        <div>
+                        <div id="rsvpAcompanhantesWrap">
                             <label class="block font-semibold text-stone-700 mb-1">Quantos acompanhantes vão com você?</label>
                             <select id="rsvpAcompanhantes" class="w-full p-3.5 rounded-xl border border-stone-200/90 bg-white outline-none focus:border-wedding-eucalyptus transition shadow-sm">
                                 <option value="Apenas o titular (0)">Apenas o titular (0)</option>
@@ -615,7 +619,7 @@
                             </select>
                         </div>
 
-                        <div>
+                        <div id="rsvpRestricaoWrap">
                             <label class="block font-semibold text-stone-700 mb-1">Alguma restrição alimentar? (Opcional):</label>
                             <input type="text" id="rsvpRestricao" placeholder="Ex: Vegetariano, intolerância a glúten..." class="w-full p-3.5 rounded-xl border border-stone-200/90 bg-white outline-none focus:border-wedding-eucalyptus transition shadow-sm">
                         </div>
@@ -704,7 +708,12 @@
         <!-- RODAPÉ OFICIAL OPPIKOFER -->
         <footer class="py-10 bg-white/70 backdrop-blur-md border-t border-stone-200/80 text-center text-xs text-stone-400">
             <p class="font-serif text-wedding-eucalyptusDark font-bold tracking-[0.25em] uppercase">LUCAS & ISABELLA</p>
-            <p class="text-[11px] mt-1 text-stone-500">20 de Setembro de 2027 • Granja Viana, SP</p>
+            <p class="text-[11px] mt-1 text-stone-500">18 de Setembro de 2027 • Granja Viana, SP</p>
+            <div class="mt-3">
+                <a href="save-the-date.html" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-wedding-goldDark hover:underline underline-offset-4 transition">
+                    Ver Save the Date
+                </a>
+            </div>
             <div class="mt-4 pt-3 border-t border-stone-200/60 max-w-xs mx-auto text-[10px] text-stone-400">
                 Convite Interativo por 
                 <a href="https://oppikoferstudioweb.vercel.app" target="_blank" rel="noopener noreferrer" class="font-bold text-stone-700 hover:text-wedding-goldDark transition">
@@ -726,7 +735,7 @@
     </nav>
 
     <!-- MODAL POP-UP ELEGANTE DE PIX (COM FECHAMENTO NO X, CLIQUE FORA OU ESC) -->
-    <div id="modalPix" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" onclick="fecharModalSeClicarFora(event)">
+    <div id="modalPix" class="fixed inset-0 z-50 items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" onclick="fecharModalSeClicarFora(event)">
         <div class="bg-white rounded-3xl border border-wedding-gold/40 shadow-2xl p-6 sm:p-8 max-w-sm w-full text-center relative transform scale-95 transition-transform duration-300" id="modalPixCard">
             <!-- Botão X de Fechamento -->
             <button onclick="fecharModalPix()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 flex items-center justify-center text-xs transition" title="Fechar">
@@ -762,8 +771,27 @@
 
     <!-- JAVASCRIPT CONSOLIDADO -->
     <script>
-        // SUA URL OFICIAL DO APPS SCRIPT PRESERVADA:
-        const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycby9TEo6USMD7aHBtTZsEdnoex1GoKS5UH6rGKe7mRZL9kfB_kA_7oQDDSGRj2m4c9RU/exec"; 
+        function safeStorageGetCas(key) {
+            try { return localStorage.getItem(key); } catch (e) { return null; }
+        }
+        function safeStorageSetCas(key, val) {
+            try { localStorage.setItem(key, val); } catch (e) {}
+        }
+
+        // CONVITE NOMINATIVO VIA URL (?convidado=Ana+e+Familia ou ?nome=...)
+        (function initConvidadoCasamento() {
+            const params = new URLSearchParams(window.location.search);
+            const rawNome = (params.get("convidado") || params.get("nome") || "").trim().replace(/[<>]/g, "");
+            if (!rawNome) return;
+            const envEl = document.getElementById("envelope-saudacao");
+            if (envEl) {
+                envEl.textContent = `${rawNome}, você foi convidado para celebrar o nosso amor`;
+            }
+            const rsvpInput = document.getElementById("rsvpNome");
+            if (rsvpInput && !rsvpInput.value) {
+                rsvpInput.value = rawNome;
+            }
+        })();
 
         // 0. CERIMÔNIA DE ABERTURA DO ENVELOPE COM LACRE DE CERA ARTESANAL
         let envelopeAberto = false;
@@ -887,7 +915,10 @@
                 btn.classList.remove("bg-white/95", "text-wedding-goldDark");
                 btn.classList.add("bg-wedding-eucalyptus", "text-white");
             }
-            if (onda) onda.classList.remove("hidden");
+            if (onda) {
+                onda.classList.remove("hidden");
+                onda.classList.add("flex");
+            }
         }
 
         function desativarVisualMusica() {
@@ -899,7 +930,10 @@
                 btn.classList.remove("bg-wedding-eucalyptus", "text-white");
                 btn.classList.add("bg-white/95", "text-wedding-goldDark");
             }
-            if (onda) onda.classList.add("hidden");
+            if (onda) {
+                onda.classList.add("hidden");
+                onda.classList.remove("flex");
+            }
         }
 
         function toggleMusica() {
@@ -919,48 +953,111 @@
             }
         }
 
-        // 2. CONTAGEM REGRESSIVA
-        const dataCasamento = new Date("2027-09-20T17:00:00").getTime();
+        // 2. CONTAGEM REGRESSIVA (18/09/2027 17:00 BRT)
+        const dataCasamento = new Date("2027-09-18T17:00:00-03:00").getTime();
         function atualizarContagemCasamento() {
             const agora = new Date().getTime();
-            const distancia = dataCasamento - agora;
-            if (distancia > 0) {
-                document.getElementById("dias").innerText = String(Math.floor(distancia / (1000 * 60 * 60 * 24))).padStart(2, '0');
-                document.getElementById("horas").innerText = String(Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
-                document.getElementById("minutos").innerText = String(Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
-                document.getElementById("segundos").innerText = String(Math.floor((distancia % (1000 * 60)) / 1000)).padStart(2, '0');
-            }
+            const distancia = Math.max(0, dataCasamento - agora);
+            document.getElementById("dias").innerText = String(Math.floor(distancia / (1000 * 60 * 60 * 24))).padStart(2, '0');
+            document.getElementById("horas").innerText = String(Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+            document.getElementById("minutos").innerText = String(Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+            document.getElementById("segundos").innerText = String(Math.floor((distancia % (1000 * 60)) / 1000)).padStart(2, '0');
         }
         atualizarContagemCasamento();
         setInterval(atualizarContagemCasamento, 1000);
+
+        // 2B. CALENDÁRIO IPHONE (.ICS)
+        function baixarICSCasamento() {
+            const ics = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Oppikofer Studio Web//Casamento Lucas e Isabella//PT-BR',
+                'BEGIN:VEVENT',
+                'UID:casamento-lucas-isabella-2027@oppikoferstudioweb',
+                'DTSTAMP:20261211T140000Z',
+                'DTSTART:20270918T200000Z',
+                'DTEND:20270919T030000Z',
+                'SUMMARY:Casamento Lucas & Isabella',
+                'DESCRIPTION:Cerimônia e Recepção de Lucas & Isabella às 17h00 no Espaço Villa Real Garden.',
+                'LOCATION:Espaço Villa Real Garden, Alameda das Palmeiras, 1500 - Granja Viana, SP',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'casamento-lucas-e-isabella.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
 
         // 3. ABAS DINÂMICAS DE PRESENTES (9 PRESENTES EM 3 CATEGORIAS)
         function mudarAbaPresentes(categoria) {
             const abas = ['luademel', 'casanova', 'brincadeiras'];
             abas.forEach(aba => {
-                document.getElementById(`painel-${aba}`).classList.add('hidden');
+                const painel = document.getElementById(`painel-${aba}`);
+                painel.classList.add('hidden');
+                painel.classList.remove('grid');
                 document.getElementById(`tab-${aba}`).className = 'px-5 py-2.5 rounded-full text-xs font-medium transition bg-white/90 text-stone-600 border border-stone-200/90 hover:border-wedding-gold shrink-0';
             });
 
-            document.getElementById(`painel-${categoria}`).classList.remove('hidden');
+            const ativo = document.getElementById(`painel-${categoria}`);
+            ativo.classList.remove('hidden');
+            ativo.classList.add('grid');
             document.getElementById(`tab-${categoria}`).className = 'px-5 py-2.5 rounded-full text-xs font-bold transition shadow-sm bg-stone-900 text-white shrink-0';
         }
 
-        // 4. CHAVE PIX GERAL
+        // 4. CHAVE PIX GERAL (COM FALLBACK)
+        function copiarComFallbackCas(texto, onSuccess) {
+            const tentarFallback = () => {
+                try {
+                    const ta = document.createElement("textarea");
+                    ta.value = texto;
+                    ta.setAttribute("readonly", "");
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    ta.setSelectionRange(0, texto.length);
+                    const ok = document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    if (ok && onSuccess) onSuccess();
+                } catch (e) {}
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto).then(() => {
+                    if (onSuccess) onSuccess();
+                }).catch(tentarFallback);
+            } else {
+                tentarFallback();
+            }
+        }
+
+        let avisoPixTimer = null;
         function copiarChaveGeral() {
             const chave = document.getElementById("chavePixTexto").value;
-            navigator.clipboard.writeText(chave).then(() => {
+            copiarComFallbackCas(chave, () => {
                 const aviso = document.getElementById("avisoPixCopiado");
                 aviso.classList.remove("hidden");
-                setTimeout(() => aviso.classList.add("hidden"), 3000);
+                aviso.classList.add("block");
+                clearTimeout(avisoPixTimer);
+                avisoPixTimer = setTimeout(() => {
+                    aviso.classList.add("hidden");
+                    aviso.classList.remove("block");
+                }, 3000);
             });
         }
 
         // 5. MODAL DE PIX COM 3 OPÇÕES DE SAÍDA
         let cotaAtualNome = '';
         let cotaAtualValor = '';
+        let modalFecharTimer = null;
 
         function abrirModalPix(nome, valor) {
+            clearTimeout(modalFecharTimer);
             cotaAtualNome = nome;
             cotaAtualValor = valor;
 
@@ -971,6 +1068,7 @@
             const card = document.getElementById("modalPixCard");
 
             modal.classList.remove("hidden");
+            modal.classList.add("flex");
             setTimeout(() => {
                 modal.classList.remove("opacity-0");
                 card.classList.remove("scale-95");
@@ -984,12 +1082,15 @@
         function fecharModalPix() {
             const modal = document.getElementById("modalPix");
             const card = document.getElementById("modalPixCard");
+            if (modal.classList.contains("hidden")) return;
 
             modal.classList.add("opacity-0");
             card.classList.add("scale-95");
 
-            setTimeout(() => {
+            clearTimeout(modalFecharTimer);
+            modalFecharTimer = setTimeout(() => {
                 modal.classList.add("hidden");
+                modal.classList.remove("flex");
             }, 300);
         }
 
@@ -1007,7 +1108,7 @@
 
         function copiarPixModal() {
             const chave = document.getElementById("modalChaveInput").value;
-            navigator.clipboard.writeText(chave).then(() => {
+            copiarComFallbackCas(chave, () => {
                 const btn = document.getElementById("btnCopiarModal");
                 btn.className = "w-full py-2.5 bg-emerald-600 text-white font-bold rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-2";
                 btn.innerHTML = `<i class="fa-solid fa-check"></i> <span>Chave Copiada!</span>`;
@@ -1015,19 +1116,105 @@
         }
 
         function avisarNoivosWhatsApp() {
-            const msg = `🎁 *Mimo para o Casamento de Lucas & Isabella!*%0A%0AOlá! Acabei de escolher o presente: *${cotaAtualNome}* (R$ ${cotaAtualValor}).%0AQue vocês aproveitem muito cada momento! ❤️`;
-            window.open(`https://wa.me/5511958464615?text=${msg}`, '_blank');
+            const msg = `🎁 *Mimo para o Casamento de Lucas & Isabella!*\n\nOlá! Acabei de escolher o presente: *${cotaAtualNome}* (R$ ${cotaAtualValor}).\nQue vocês aproveitem muito cada momento! ❤️`;
+            window.open(`https://wa.me/5511958464615?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         }
 
-        // 6. CONFIRMAÇÃO DE PRESENÇA (GRAVA NO GOOGLE SHEETS)
+        // 6. CONFIRMAÇÃO DE PRESENÇA (100% LOCALSTORAGE)
+        const RSVP_STORAGE_KEY = "casamento_lucas_isabella_rsvp_v1";
+        let rsvpSalvoAtual = null;
+
+        function atualizarCamposRsvpCasamento() {
+            const statusEl = document.getElementById("rsvpStatus");
+            const acompWrap = document.getElementById("rsvpAcompanhantesWrap");
+            const restWrap = document.getElementById("rsvpRestricaoWrap");
+            if (!statusEl) return;
+            const recusou = statusEl.value.startsWith("Infelizmente");
+            if (acompWrap) acompWrap.classList.toggle("hidden", recusou);
+            if (restWrap) restWrap.classList.toggle("hidden", recusou);
+        }
+
+        const rsvpStatusEl = document.getElementById("rsvpStatus");
+        if (rsvpStatusEl) {
+            rsvpStatusEl.addEventListener("change", atualizarCamposRsvpCasamento);
+            atualizarCamposRsvpCasamento();
+        }
+
+        function preencherFormularioRsvpCasamento(dados) {
+            if (!dados) return;
+            const nomeEl = document.getElementById("rsvpNome");
+            const statusEl = document.getElementById("rsvpStatus");
+            const acompEl = document.getElementById("rsvpAcompanhantes");
+            const restEl = document.getElementById("rsvpRestricao");
+            if (nomeEl && dados.nome) nomeEl.value = dados.nome;
+            if (statusEl && dados.status) statusEl.value = dados.status;
+            if (acompEl && dados.acompanhantes) acompEl.value = dados.acompanhantes;
+            if (restEl) restEl.value = dados.restricao && dados.restricao !== "Nenhuma" ? dados.restricao : "";
+            atualizarCamposRsvpCasamento();
+        }
+
+        function exibirSucessoRsvpCasamento(dados, dispararConfete) {
+            rsvpSalvoAtual = dados;
+            const recusou = (dados.status || "").startsWith("Infelizmente");
+            const iconeWrap = document.getElementById("rsvpSucessoIconeWrap");
+            const badge = document.getElementById("rsvpSucessoBadge");
+            const titulo = document.getElementById("rsvpSucessoTitulo");
+            const msgEl = document.getElementById("msgConfirmadoNome");
+
+            if (recusou) {
+                if (iconeWrap) {
+                    iconeWrap.className = "w-16 h-16 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center text-2xl mx-auto shadow-inner";
+                    iconeWrap.innerHTML = `<i class="fa-regular fa-envelope"></i>`;
+                }
+                if (badge) {
+                    badge.className = "text-[10px] uppercase tracking-[0.25em] text-stone-500 font-bold block";
+                    badge.textContent = "Resposta Registrada";
+                }
+                if (titulo) titulo.textContent = "Sentiremos sua Falta";
+                if (msgEl) msgEl.textContent = `Obrigado por avisar, ${dados.nome}. Ficaremos com o carinho e a torcida de sempre!`;
+            } else {
+                if (iconeWrap) {
+                    iconeWrap.className = "w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto shadow-inner";
+                    iconeWrap.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                }
+                if (badge) {
+                    badge.className = "text-[10px] uppercase tracking-[0.25em] text-emerald-600 font-bold block";
+                    badge.textContent = "Tudo Certo!";
+                }
+                if (titulo) titulo.textContent = "Presença Confirmada";
+                if (msgEl) msgEl.textContent = `Obrigado, ${dados.nome}! Seus dados foram registrados com sucesso na lista oficial dos noivos.`;
+                if (dispararConfete) dispararBrilhoDourado();
+            }
+
+            document.getElementById("rsvpFormContainer").classList.add("hidden");
+            document.getElementById("rsvpSucessoContainer").classList.remove("hidden");
+        }
+
+        (function restaurarRsvpCasamento() {
+            const salvo = safeStorageGetCas(RSVP_STORAGE_KEY);
+            if (!salvo) return;
+            try {
+                const dados = JSON.parse(salvo);
+                if (dados && dados.nome) {
+                    preencherFormularioRsvpCasamento(dados);
+                    exibirSucessoRsvpCasamento(dados, false);
+                }
+            } catch (e) {}
+        })();
+
         function enviarRsvpPlanilha(e) {
             e.preventDefault();
             const btn = document.getElementById("btnSubmitRsvp");
-            const nome = document.getElementById("rsvpNome").value.trim();
+            const nomeInput = document.getElementById("rsvpNome");
+            const nome = nomeInput.value.trim();
+            if (!nome) {
+                nomeInput.focus();
+                return;
+            }
             const status = document.getElementById("rsvpStatus").value;
-            const acompanhantes = document.getElementById("rsvpAcompanhantes").value;
-            const restricao = document.getElementById("rsvpRestricao").value.trim() || "Nenhuma";
             const recusou = status.startsWith("Infelizmente");
+            const acompanhantes = recusou ? "" : document.getElementById("rsvpAcompanhantes").value;
+            const restricao = recusou ? "" : (document.getElementById("rsvpRestricao").value.trim() || "Nenhuma");
 
             btn.disabled = true;
             btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> Gravando na lista...`;
@@ -1040,57 +1227,76 @@
                 restricao: restricao
             };
 
-            fetch(URL_GOOGLE_SCRIPT, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(dados)
-            }).catch(err => console.log(err));
+            safeStorageSetCas(RSVP_STORAGE_KEY, JSON.stringify(dados));
 
             setTimeout(() => {
-                const iconeWrap = document.getElementById("rsvpSucessoIconeWrap");
-                const badge = document.getElementById("rsvpSucessoBadge");
-                const titulo = document.getElementById("rsvpSucessoTitulo");
-                const msgEl = document.getElementById("msgConfirmadoNome");
-
-                if (recusou) {
-                    if (iconeWrap) {
-                        iconeWrap.className = "w-16 h-16 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center text-2xl mx-auto shadow-inner";
-                        iconeWrap.innerHTML = `<i class="fa-regular fa-envelope"></i>`;
-                    }
-                    if (badge) {
-                        badge.className = "text-[10px] uppercase tracking-[0.25em] text-stone-500 font-bold block";
-                        badge.textContent = "Resposta Registrada";
-                    }
-                    if (titulo) titulo.textContent = "Sentiremos sua Falta";
-                    if (msgEl) msgEl.textContent = `Obrigado por avisar, ${nome}. Ficaremos com o carinho e a torcida de sempre!`;
-                } else {
-                    if (iconeWrap) {
-                        iconeWrap.className = "w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto shadow-inner";
-                        iconeWrap.innerHTML = `<i class="fa-solid fa-check"></i>`;
-                    }
-                    if (badge) {
-                        badge.className = "text-[10px] uppercase tracking-[0.25em] text-emerald-600 font-bold block";
-                        badge.textContent = "Tudo Certo!";
-                    }
-                    if (titulo) titulo.textContent = "Presença Confirmada";
-                    if (msgEl) msgEl.textContent = `Obrigado, ${nome}! Seus dados foram registrados com sucesso na lista oficial dos noivos.`;
-                    dispararBrilhoDourado();
-                }
-
-                document.getElementById("rsvpFormContainer").classList.add("hidden");
-                document.getElementById("rsvpSucessoContainer").classList.remove("hidden");
+                exibirSucessoRsvpCasamento(dados, true);
                 btn.disabled = false;
                 btn.innerHTML = `<span>Confirmar Presença na Lista</span>`;
-            }, 800);
+            }, 400);
         }
 
         function resetarRsvpCasamento() {
+            preencherFormularioRsvpCasamento(rsvpSalvoAtual);
             document.getElementById("rsvpSucessoContainer").classList.add("hidden");
             document.getElementById("rsvpFormContainer").classList.remove("hidden");
         }
 
-        // 7. MURAL DE RECADOS COM CAIXA DE ROLAGEM
+        // 7. MURAL DE RECADOS COM CAIXA DE ROLAGEM (100% LOCALSTORAGE)
+        const MURAL_STORAGE_KEY = "casamento_lucas_isabella_mural_v1";
+
+        function criarCardRecadoCasamento(recado, destaque) {
+            const novoCard = document.createElement("div");
+            novoCard.className = destaque
+                ? "bg-white/95 backdrop-blur-sm p-4 rounded-2xl border-2 border-wedding-gold shadow-md relative"
+                : "bg-white/95 backdrop-blur-sm p-4 rounded-2xl border border-stone-200/80 shadow-sm";
+
+            const topo = document.createElement("div");
+            topo.className = "flex items-center justify-between mb-1.5";
+
+            const autorSpan = document.createElement("span");
+            autorSpan.className = "font-serif font-bold text-xs text-wedding-eucalyptusDark";
+            autorSpan.textContent = recado.autor;
+
+            const horaSpan = document.createElement("span");
+            horaSpan.className = destaque ? "text-[9px] text-emerald-600 font-bold" : "text-[9px] text-stone-400";
+            horaSpan.textContent = recado.hora || "Registrado";
+
+            topo.appendChild(autorSpan);
+            topo.appendChild(horaSpan);
+
+            const msgP = document.createElement("p");
+            msgP.className = "text-xs text-stone-600 italic leading-relaxed font-light";
+            msgP.textContent = `"${recado.mensagem}"`;
+
+            const rodapeSpan = document.createElement("span");
+            rodapeSpan.className = "text-[10px] text-wedding-gold mt-1.5 block";
+            rodapeSpan.innerHTML = `<i class="fa-solid fa-heart"></i> Mensagem registrada`;
+
+            novoCard.appendChild(topo);
+            novoCard.appendChild(msgP);
+            novoCard.appendChild(rodapeSpan);
+            return novoCard;
+        }
+
+        function carregarRecadosSalvosCas() {
+            try {
+                const salvo = JSON.parse(safeStorageGetCas(MURAL_STORAGE_KEY) || "[]");
+                return Array.isArray(salvo) ? salvo : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        (function restaurarMuralCasamento() {
+            const caixa = document.getElementById("caixaRolagemRecados");
+            const recados = carregarRecadosSalvosCas();
+            if (!caixa || !recados.length) return;
+            for (let i = recados.length - 1; i >= 0; i--) {
+                caixa.prepend(criarCardRecadoCasamento(recados[i], false));
+            }
+        })();
+
         function publicarRecadoComRolagem() {
             const autorInput = document.getElementById("recadoAutor");
             const msgInput = document.getElementById("recadoMensagem");
@@ -1103,44 +1309,13 @@
                 return;
             }
 
-            fetch(URL_GOOGLE_SCRIPT, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ tipo: "recado", autor: autor, mensagem: msg })
-            }).catch(err => console.log(err));
+            const novoRecado = { autor: autor, mensagem: msg, hora: "Acabou de postar • Agora" };
+            const recados = carregarRecadosSalvosCas();
+            recados.unshift(novoRecado);
+            safeStorageSetCas(MURAL_STORAGE_KEY, JSON.stringify(recados));
 
             const caixa = document.getElementById("caixaRolagemRecados");
-            const novoCard = document.createElement("div");
-            novoCard.className = "bg-white/95 backdrop-blur-sm p-4 rounded-2xl border-2 border-wedding-gold shadow-md relative";
-
-            const topo = document.createElement("div");
-            topo.className = "flex items-center justify-between mb-1.5";
-
-            const autorSpan = document.createElement("span");
-            autorSpan.className = "font-serif font-bold text-xs text-wedding-eucalyptusDark";
-            autorSpan.textContent = autor;
-
-            const horaSpan = document.createElement("span");
-            horaSpan.className = "text-[9px] text-emerald-600 font-bold";
-            horaSpan.textContent = "Acabou de postar • Agora";
-
-            topo.appendChild(autorSpan);
-            topo.appendChild(horaSpan);
-
-            const msgP = document.createElement("p");
-            msgP.className = "text-xs text-stone-600 italic leading-relaxed font-light";
-            msgP.textContent = `"${msg}"`;
-
-            const rodapeSpan = document.createElement("span");
-            rodapeSpan.className = "text-[10px] text-wedding-gold mt-1.5 block";
-            rodapeSpan.innerHTML = `<i class="fa-solid fa-heart"></i> Mensagem registrada`;
-
-            novoCard.appendChild(topo);
-            novoCard.appendChild(msgP);
-            novoCard.appendChild(rodapeSpan);
-
-            caixa.prepend(novoCard);
+            caixa.prepend(criarCardRecadoCasamento(novoRecado, true));
             caixa.scrollTop = 0;
 
             autorInput.value = "";
