@@ -113,14 +113,6 @@
             opacity: 1;
             transform: translateY(0);
         }
-
-        @media (prefers-reduced-motion: reduce) {
-            .reveal-section {
-                opacity: 1 !important;
-                transform: none !important;
-                transition: none !important;
-            }
-        }
     </style>
 </head>
 <body class="bg-wedding-base text-stone-800 font-sans antialiased selection:bg-wedding-gold selection:text-white relative pb-20 overflow-hidden h-screen touch-none overscroll-none">
@@ -827,7 +819,6 @@
 
         function dispararBrilhoDourado() {
             if (typeof confetti === "undefined") return;
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
             confetti({
                 particleCount: 55,
                 spread: 65,
